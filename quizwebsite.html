@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Login</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+    <div class="container" id="login-container">
+        <h2 class="login-element">Login</h2>
+        <input type="text" id="login-username" class="login-element" placeholder="Username">
+        <input type="password" id="login-password" class="login-element" placeholder="Password">
+        <button class="login-element" onclick="login()">Login</button>
+        <div id="login-loader" class="hidden" aria-live="polite">
+            <div class="spinner"></div>
+            <div class="loader-text">Checking credentials...</div>
+        </div>
+        <p class="login-element">Don't have an account? <span onclick="showRegister()">Register</span></p>
+    </div>
+
+    <div class="container hidden" id="register-container">
+        <h2 class="login-element">Register</h2>
+        <input type="text" id="register-username" class="login-element" placeholder="Username">
+        <input type="password" id="register-password" class="login-element" placeholder="Password">
+        <button class="login-element" onclick="register()">Register</button>
+        <p class="login-element">Already have an account? <span onclick="showLogin()">Login</span></p>
+    </div>
+
+    <div class="container hidden" id="subject-container">
+        <h2>Select Subject</h2>
+        <button onclick="selectSubject('Cloud Computing')">Cloud Computing</button>
+        <button onclick="selectSubject('Data Analytics')">Data Analytics</button>
+        <button onclick="selectSubject('Full Stack')">Full Stack</button>
+    </div>
+
+    <div class="container hidden" id="level-container">
+        <h2>Select Difficulty Level</h2>
+        <button onclick="startQuiz('Simple')">Simple</button>
+        <button onclick="startQuiz('Moderate')">Moderate</button>
+        <button onclick="startQuiz('Hard')">Hard</button>
+    </div>
+
+    <div class="container hidden" id="quiz-container">
+        <h2 id="quiz-subject"></h2>
+        <div id="quiz-loader" class="hidden quiz-loader">
+            <div class="spinner"></div>
+            <div class="loader-text">Preparing next question...</div>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-text" id="progress-text">Question 1 of 10</div>
+        </div>
+        <div id="question-container"></div>
+    </div>
+
+    <div class="container hidden" id="result-container">
+        <h2>Quiz Result</h2>
+        <div id="results"></div>
+        <h3 id="score"></h3>
+        <button onclick="exitQuiz()">Exit</button>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="quiz.js"></script>
+</body>
+</html>

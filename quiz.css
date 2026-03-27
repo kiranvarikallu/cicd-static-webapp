@@ -1,0 +1,482 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top, #111 0%, #000 45%, #050505 100%);
+    color: #f1f1f1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding-top: max(3rem, env(safe-area-inset-top));
+    box-sizing: border-box;
+}
+
+* { box-sizing: inherit; }
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    background: rgba(10, 10, 10, 0.95);
+    border: 1px solid rgba(212, 175, 55, 0.7);
+    color: #fef2b8;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+    text-align: center;
+    width: min(450px, 90vw);
+    transition: all 0.5s ease;
+    animation: fadeIn 0.5s ease-in;
+}
+
+#quiz-container,
+#result-container,
+#subject-container,
+#level-container {
+    width: min(580px, 90vw);
+    margin-top: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+#login-container,
+#register-container {
+    margin-top: 80px;
+    transition: margin-top 0.4s ease;
+}
+
+
+#quiz-container {
+    max-height: calc(100vh - 180px);
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 20px;
+}
+
+#question-container {
+    max-height: calc(100vh - 270px);
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    transition: border-color 0.3s ease;
+}
+
+input:focus {
+    border-color: #0072ff;
+    outline: none;
+}
+
+button {
+    padding: 12px 24px;
+    background: linear-gradient(45deg, #d4af37, #b8860b);
+    color: #111;
+    border: 1px solid #f3e3a7;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 5px;
+    font-weight: bold;
+    display: inline-block; /* Ensure button is displayed */
+    visibility: visible; /* Ensure button is visible */
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.45);
+}
+
+button:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 18px rgba(255, 215, 0, 0.6);
+    background: linear-gradient(45deg, #ffde7d, #d4af37);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+    50% { box-shadow: 0 5px 20px rgba(0, 114, 255, 0.4); }
+    100% { box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+}
+
+span {
+    color: #0072ff;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+span:hover {
+    color: #005ecb;
+}
+
+.hidden {
+    display: none;
+}
+
+#login-container.loading {
+    animation: hoverGlow 1.5s ease-in-out infinite;
+    box-shadow: 0 0 25px rgba(0, 114, 255, 0.5), 0 0 30px rgba(0, 198, 255, 0.35);
+    border: 1px solid rgba(0, 114, 255, 0.8);
+}
+
+#login-loader {
+    padding: 10px;
+
+}
+
+.quiz-loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 8px auto 10px;
+    background: rgba(10, 10, 10, 0.7);
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    border-radius: 10px;
+    color: #fedc82;
+    padding: 10px;
+    width: 90%;
+}
+
+#quiz-container.dimmed {
+    opacity: 0.7;
+}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.82);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 215, 0, 0.65);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    z-index: 25;
+    max-width: 320px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast.error {
+    background: rgba(172, 22, 37, 0.9);
+    border-color: rgba(255, 180, 180, 0.9);
+}
+
+.toast.success {
+    background: rgba(27, 105, 34, 0.92);
+    border-color: rgba(174, 255, 170, 0.8);
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 3px solid rgba(0, 114, 255, 0.3);
+    border-top: 3px solid #005ecb;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* cleanup: no extra malformed rules below */
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 3px solid rgba(0, 114, 255, 0.3);
+    border-top: 3px solid #005ecb;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.loader-text {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes hoverGlow {
+    0%, 100% { box-shadow: 0 10px 30px rgba(0, 114, 255, 0.25); }
+    50% { box-shadow: 0 10px 40px rgba(0, 198, 255, 0.45); }
+}
+
+#question-container {
+    text-align: left;
+    margin-top: 35px;
+    max-height: 700px;
+    overflow-y: auto;
+    min-height: 520px;
+    padding: 24px;
+    width: calc(100% - 20px);
+    background: rgba(12, 12, 12, 0.85);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.7);
+    color: #ffffff;
+    position: relative;
+    z-index: 3;
+}
+
+#question-container:before {
+    content: "Quiz question";
+    display: inline-block;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #f7d070;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.question-card {
+    background: linear-gradient(145deg, #181818 0%, #242424 100%);
+    border-radius: 20px;
+    padding: 34px;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    animation: slideIn 0.4s ease-out;
+    transform: translateY(0);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    min-width: 340px;
+    max-width: calc(100% - 20px);
+}
+.question-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 34px rgba(255, 215, 0, 0.4);
+}
+
+.question-text {
+    font-size: 28px;
+    font-weight: 900;
+    color: #fffb86;
+    margin-bottom: 28px;
+    line-height: 1.65;
+    text-shadow: 0 2px 12px rgba(0,0,0,.7);
+}
+
+.options-container {
+    margin-bottom: 32px;
+    display: grid;
+    gap: 14px;
+}
+
+.option-label {
+    color: #f6f6f6;
+}
+
+.option-text {
+    color: #ffffff;
+}
+
+.option-label { 
+    padding: 16px 18px;
+}
+
+.option-label {
+    display: block;
+    background: rgba(20, 20, 20, 0.83);
+    border: 2px solid rgba(212, 175, 55, 0.4);
+    border-radius: 12px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    min-height: 50px;
+}
+
+.option-label:hover {
+    border-color: #ffd700;
+    background: rgba(255, 215, 0, 0.12);
+    transform: scale(1.02);
+}
+
+.option-text {
+    display: inline-block;
+    font-size: 18px;
+    color: #fff;
+    transition: all 0.3s ease;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.option-label input[type="radio"]:checked + .option-text {
+    background: linear-gradient(45deg, rgba(212, 175, 55, 0.5), rgba(255, 215, 0, 0.55));
+    color: #111;
+    border-radius: 8px;
+    padding: 10px 14px;
+}
+
+.navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 14px;
+}
+
+.nav-btn {
+    flex: 1;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 17px;
+    min-height: 50px;
+}
+
+.prev-btn, .next-btn, .submit-btn {
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 600px) {
+    .navigation-buttons {
+        flex-direction: column;
+    }
+
+    .nav-btn {
+        width: 100%;
+    }
+}
+
+.prev-btn {
+    background: #6c757d;
+    color: white;
+}
+
+.prev-btn:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+.next-btn, .submit-btn {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    color: white;
+}
+
+.progress-container {
+    margin-bottom: 25px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(45deg, #0072ff, #00c6ff);
+    border-radius: 4px;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    text-align: center;
+    font-size: 14px;
+    color: #6c757d;
+    font-weight: 600;
+}
+
+#results {
+    text-align: left;
+    margin-top: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.result-item {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 4px solid #28a745;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.result-item.correct {
+    border-left-color: #28a745;
+}
+
+.result-item.wrong {
+    border-left-color: #dc3545;
+}
+
+.result-item strong {
+    display: block;
+    font-size: 16px;
+    color: #2c3e50;
+    margin-bottom: 8px;
+}
+
+.answer-status {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.user-answer {
+    color: #dc3545;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.correct-answer {
+    color: #28a745;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-element {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 1; /* Ensure elements are visible by default */
+    transform: translateY(0); /* Start at normal position */
+}
+
+.login-element:nth-child(1) { animation-delay: 0.1s; }
+.login-element:nth-child(2) { animation-delay: 0.2s; }
+.login-element:nth-child(3) { animation-delay: 0.3s; }
+.login-element:nth-child(4) { animation-delay: 0.4s; }
+.login-element:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
